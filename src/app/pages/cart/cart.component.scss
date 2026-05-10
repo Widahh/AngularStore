@@ -1,0 +1,39 @@
+.cart-item-img { width: 100%; height: 100px; object-fit: cover; border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.cart-item-body {
+  display: flex; align-items: center; justify-content: space-between; padding: 1rem; gap: 1rem; flex-wrap: wrap;
+}
+.cart-item-info {
+  h6 { font-family: var(--font-ui); font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+}
+.cart-item-size { font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem; }
+.cart-item-price { display: flex; align-items: baseline; gap: 0.5rem; }
+.price-current { font-weight: 700; color: var(--text); }
+.price-original { font-size: 0.85rem; color: var(--text-muted); text-decoration: line-through; }
+.cart-item-actions { display: flex; align-items: center; gap: 1rem; }
+.qty-control {
+  display: flex; align-items: center; gap: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden;
+}
+.qty-btn {
+  width: 36px; height: 36px; border: none; background: var(--bg-alt); color: var(--text); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: background var(--transition);
+  &:hover:not(:disabled) { background: var(--primary-light); color: var(--primary); }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+.qty-value { width: 40px; text-align: center; font-weight: 600; font-size: 0.95rem; }
+.btn-remove {
+  background: none; border: none; color: var(--text-muted); font-size: 1.1rem; cursor: pointer;
+  transition: color var(--transition);
+  &:hover { color: var(--error); }
+}
+.cart-summary {
+  position: sticky; top: 100px;
+  h5 { font-family: var(--font-title); margin-bottom: 1.25rem; }
+}
+.summary-row {
+  display: flex; justify-content: space-between; padding: 0.5rem 0; font-size: 0.95rem; color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  &.total { font-weight: 700; font-size: 1.15rem; color: var(--text); border-bottom: none; margin-top: 0.5rem; }
+}
+.payment-icons {
+  display: flex; justify-content: center; gap: 1rem; font-size: 1.5rem; color: var(--text-muted);
+}

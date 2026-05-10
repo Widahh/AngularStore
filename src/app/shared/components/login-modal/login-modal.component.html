@@ -1,0 +1,64 @@
+<!-- Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <div class="modal-title-wrapper">
+          <h4 class="modal-title" id="loginModalLabel">
+            <i class="bi bi-person-circle me-2"></i>Iniciar Sesión
+          </h4>
+          <p class="modal-subtitle">Accede a tu cuenta ShoeVault</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar" (click)="closeModal()"></button>
+      </div>
+
+      <div class="modal-body pt-2">
+        <!-- Error message -->
+        <div class="alert alert-danger d-flex align-items-center gap-2" *ngIf="errorMsg" role="alert">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          <span>{{ errorMsg }}</span>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label for="loginEmail" class="form-label">Email</label>
+          <div class="input-icon-wrapper">
+            <i class="bi bi-envelope input-icon"></i>
+            <input type="email" class="form-control with-icon" id="loginEmail" [(ngModel)]="email" placeholder="tu@email.com" autocomplete="email" />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label for="loginPassword" class="form-label">Contraseña</label>
+          <div class="input-icon-wrapper">
+            <i class="bi bi-lock input-icon"></i>
+            <input [type]="showPassword ? 'text' : 'password'" class="form-control with-icon" id="loginPassword" [(ngModel)]="password" placeholder="Tu contraseña" autocomplete="current-password" />
+            <button class="toggle-password" (click)="togglePassword()" type="button" [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+              <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Login button -->
+        <button class="btn btn-shoe-primary w-100 mt-2" (click)="login()" [disabled]="loading">
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+          {{ loading ? 'Accediendo...' : 'Iniciar Sesión' }}
+        </button>
+
+        <!-- Links -->
+        <div class="modal-links mt-3">
+          <a routerLink="/recover-password" data-bs-dismiss="modal" (click)="closeModal()">
+            <i class="bi bi-key me-1"></i>¿Olvidaste tu contraseña?
+          </a>
+          <div class="divider">
+            <span>¿No tienes cuenta?</span>
+          </div>
+          <a routerLink="/register" class="btn btn-shoe-outline w-100" data-bs-dismiss="modal" (click)="closeModal()">
+            <i class="bi bi-person-plus me-1"></i>Crear Cuenta
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

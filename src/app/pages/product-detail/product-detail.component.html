@@ -1,0 +1,84 @@
+<div class="container section-spacing">
+  <app-breadcrumb></app-breadcrumb>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border" style="color: var(--primary)"></div>
+  </div>
+
+  <!-- Not found -->
+  <div *ngIf="!loading && !product" class="text-center py-5">
+    <i class="bi bi-emoji-frown display-1" style="color: var(--text-muted)"></i>
+    <h3 class="mt-3">Producto no encontrado</h3>
+    <a routerLink="/catalog" class="btn btn-shoe-primary mt-3">Ir al catálogo</a>
+  </div>
+
+  <!-- Product Detail -->
+  <div *ngIf="product" class="row g-5">
+    <!-- Imagen -->
+    <div class="col-lg-6">
+      <div class="product-image-wrapper">
+        <span class="badge-offer" *ngIf="product.offerPrice">-{{ discountPercent }}%</span>
+        <img [src]="product.image" [alt]="product.name" class="product-image" />
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="col-lg-6">
+      <div class="product-info">
+        <span class="product-category">{{ product.category }} · {{ product.familia }}</span>
+        <h1 class="product-name">{{ product.name }}</h1>
+
+        <!-- Precios -->
+        <div class="product-pricing">
+          <span class="price-current">{{ (product.offerPrice || product.price) | currency:'EUR' }}</span>
+          <span class="price-original" *ngIf="product.offerPrice">{{ product.price | currency:'EUR' }}</span>
+          <span class="price-discount" *ngIf="product.offerPrice">Ahorras {{ (product.price - product.offerPrice!) | currency:'EUR' }}</span>
+        </div>
+
+        <p class="product-desc">{{ product.description }}</p>
+
+        <!-- Tallas -->
+        <div class="size-selector">
+          <label class="filter-label">Selecciona tu talla</label>
+          <div class="size-grid">
+            <button *ngFor="let size of sizes" class="size-btn" [class.active]="selectedSize === size" (click)="selectSize(size)">
+              {{ size }}
+            </button>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <button class="btn btn-shoe-primary btn-lg w-100 mt-4" (click)="addToCart()" [class.added]="added">
+          <i class="bi" [ngClass]="added ? 'bi-check-lg' : 'bi-bag-plus'"></i>
+          {{ added ? '¡Añadido al carrito!' : 'Añadir al carrito' }}
+        </button>
+
+        <!-- Beneficios -->
+        <div class="benefits mt-4">
+          <div class="benefit">
+            <i class="bi bi-truck"></i>
+            <div>
+              <strong>Envío Gratuito</strong>
+              <span>En pedidos superiores a 50€</span>
+            </div>
+          </div>
+          <div class="benefit">
+            <i class="bi bi-arrow-return-left"></i>
+            <div>
+              <strong>Devolución 30 días</strong>
+              <span>Sin preguntas, sin complicaciones</span>
+            </div>
+          </div>
+          <div class="benefit">
+            <i class="bi bi-shield-check"></i>
+            <div>
+              <strong>Pago Seguro</strong>
+              <span>Encriptación SSL en todas las compras</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

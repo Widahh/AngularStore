@@ -1,0 +1,45 @@
+<div class="container section-spacing">
+  <app-breadcrumb></app-breadcrumb>
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+      <div class="card-shoe p-4 p-md-5">
+        <h1 class="section-title text-center mb-1" style="display:block">Crear Cuenta</h1>
+        <p class="text-center text-muted mb-4">Únete a ShoeVault y disfruta de ofertas exclusivas</p>
+        <div class="alert alert-danger" *ngIf="errorMsg"><i class="bi bi-exclamation-triangle me-1"></i>{{ errorMsg }}</div>
+        <form [formGroup]="form" (ngSubmit)="register()">
+          <div class="mb-3">
+            <label class="form-label">Nombre completo</label>
+            <input type="text" class="form-control" formControlName="name" [class.is-invalid]="isInvalid('name')" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" formControlName="email" [class.is-invalid]="isInvalid('email')" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Contraseña</label>
+            <div class="input-group">
+              <input [type]="showPassword ? 'text' : 'password'" class="form-control" formControlName="password" [class.is-invalid]="isInvalid('password')" />
+              <button class="btn btn-outline-secondary" type="button" (click)="showPassword = !showPassword">
+                <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+              </button>
+            </div>
+            <small class="text-muted">Mínimo 6 caracteres</small>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Confirmar contraseña</label>
+            <input type="password" class="form-control" formControlName="confirmPassword" />
+          </div>
+          <div class="mb-4">
+            <label class="form-label">¿Cuánto es {{ captchaA }} + {{ captchaB }}?</label>
+            <input type="number" class="form-control" formControlName="captcha" [class.is-invalid]="isInvalid('captcha')" />
+          </div>
+          <button class="btn btn-shoe-primary w-100" type="submit" [disabled]="loading">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+            {{ loading ? 'Creando cuenta...' : 'Crear cuenta' }}
+          </button>
+        </form>
+        <p class="text-center mt-3 mb-0"><small>¿Ya tienes cuenta? <a href="javascript:void(0)" (click)="authService.triggerLoginModal(true)">Iniciar sesión</a></small></p>
+      </div>
+    </div>
+  </div>
+</div>

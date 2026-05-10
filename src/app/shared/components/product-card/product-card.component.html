@@ -1,0 +1,37 @@
+<!-- Product Card -->
+<div class="product-card card-shoe" [routerLink]="['/product', product.id]" role="link" tabindex="0">
+  <!-- Imagen -->
+  <div class="card-img-wrapper">
+    <img [src]="product.image" [alt]="product.name" class="card-img" loading="lazy" />
+    <!-- Badge oferta -->
+    <span class="badge-offer" *ngIf="product.offerPrice">
+      -{{ discountPercent }}%
+    </span>
+    <!-- Familia badge -->
+    <span class="badge-familia">{{ product.familia }}</span>
+  </div>
+
+  <!-- Info -->
+  <div class="card-body">
+    <span class="card-category">{{ product.category }}</span>
+    <h5 class="card-title">{{ product.name }}</h5>
+    <p class="card-desc">{{ product.description }}</p>
+
+    <!-- Precios -->
+    <div class="card-pricing">
+      <span class="price-current">{{ (product.offerPrice || product.price) | currency:'EUR' }}</span>
+      <span class="price-original" *ngIf="product.offerPrice">{{ product.price | currency:'EUR' }}</span>
+    </div>
+
+    <!-- Acciones -->
+    <div class="card-actions">
+      <button class="btn-shoe-primary btn-add" (click)="addToCart($event)" [class.added]="added" [attr.aria-label]="'Añadir ' + product.name + ' al carrito'">
+        <i class="bi" [ngClass]="added ? 'bi-check-lg' : 'bi-bag-plus'"></i>
+        <span>{{ added ? '¡Añadido!' : 'Añadir' }}</span>
+      </button>
+      <a [routerLink]="['/product', product.id]" class="btn-shoe-outline btn-detail" (click)="$event.stopPropagation()">
+        <i class="bi bi-eye"></i>
+      </a>
+    </div>
+  </div>
+</div>

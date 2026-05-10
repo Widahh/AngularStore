@@ -1,0 +1,198 @@
+/* ============================================================
+   Header Styles
+   ============================================================ */
+
+/* Navbar principal */
+#main-navbar {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  backdrop-filter: blur(10px);
+  z-index: 1030;
+  transition: all var(--transition);
+}
+
+/* Logo */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+
+  .brand-text {
+    font-family: var(--font-title);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .brand-accent {
+    color: var(--primary);
+  }
+
+  &:hover .brand-text {
+    color: var(--primary);
+  }
+}
+
+/* Nav links */
+.nav-link {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+  font-size: 0.95rem;
+
+  &:hover,
+  &.active {
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+}
+
+/* Botones de icono en navbar */
+.nav-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+  position: relative;
+
+  &:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+}
+
+/* Badge del carrito */
+.cart-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  animation: pulse 0.3s ease-out;
+}
+
+/* Toggler hamburger */
+.navbar-toggler {
+  border: none;
+  padding: 0.5rem;
+  font-size: 1.5rem;
+  color: var(--text);
+  background: transparent;
+
+  &:focus {
+    box-shadow: none;
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Auth button sm */
+.btn-sm {
+  padding: 0.45rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+/* Offcanvas */
+.offcanvas {
+  max-width: 300px;
+}
+
+.offcanvas-title {
+  .brand-text {
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .brand-accent {
+    color: var(--primary);
+  }
+}
+
+/* ============================================================
+   Barra Secundaria (Catálogo)
+   ============================================================ */
+.secondary-bar {
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.familia-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.familia-btn {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+
+  &:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  &.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+}
+
+.search-wrapper {
+  min-width: 280px;
+  max-width: 400px;
+  flex: 1;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 991px) {
+  .search-wrapper {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .secondary-bar .container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .familia-buttons {
+    justify-content: center;
+  }
+}

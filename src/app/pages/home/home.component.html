@@ -1,0 +1,132 @@
+<!-- ============================================================
+     Home Page
+     ============================================================ -->
+
+<!-- Hero Carousel -->
+<section class="hero-section" id="hero-carousel">
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+    <div class="carousel-indicators">
+      <button *ngFor="let slide of heroSlides; let i = index" type="button" [attr.data-bs-target]="'#heroCarousel'" [attr.data-bs-slide-to]="i" [class.active]="i === 0" [attr.aria-label]="'Slide ' + (i + 1)"></button>
+    </div>
+    <div class="carousel-inner">
+      <div *ngFor="let slide of heroSlides; let i = index" class="carousel-item" [class.active]="i === 0">
+        <div class="hero-slide" [style.backgroundImage]="'url(' + slide.image + ')'">
+          <div class="hero-overlay"></div>
+          <div class="container">
+            <div class="hero-content">
+              <h1 class="hero-title">{{ slide.title }}</h1>
+              <p class="hero-subtitle">{{ slide.subtitle }}</p>
+              <a [routerLink]="slide.link" [queryParams]="slide.linkParams || {}" class="btn btn-shoe-primary btn-lg">
+                {{ slide.cta }} <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Siguiente</span>
+    </button>
+  </div>
+</section>
+
+<!-- Categorías -->
+<section class="section-spacing" id="categories-section">
+  <div class="container">
+    <h2 class="section-title section-title--center">Explora por Categoría</h2>
+    <div class="row g-4 mt-2">
+      <div *ngFor="let cat of categories" class="col-lg-3 col-md-6 col-6">
+        <a [routerLink]="'/catalog'" [queryParams]="{familia: cat.familia}" class="category-card card-shoe text-decoration-none">
+          <div class="category-img-wrapper">
+            <img [src]="cat.image" [alt]="cat.name" loading="lazy" />
+          </div>
+          <div class="category-info">
+            <i class="bi" [ngClass]="cat.icon"></i>
+            <h5>{{ cat.name }}</h5>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Productos Destacados -->
+<section class="section-spacing bg-alt" id="featured-section">
+  <div class="container">
+    <h2 class="section-title section-title--center">Productos Destacados</h2>
+    <div class="row g-4 mt-2">
+      <div *ngFor="let product of featuredProducts | slice:0:8" class="col-xl-3 col-lg-4 col-md-6">
+        <app-product-card [product]="product"></app-product-card>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <a routerLink="/catalog" class="btn btn-shoe-outline btn-lg">
+        Ver todo el catálogo <i class="bi bi-arrow-right ms-2"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Opiniones de Clientes -->
+<section class="section-spacing" id="reviews-section">
+  <div class="container">
+    <h2 class="section-title section-title--center">Lo que dicen nuestros clientes</h2>
+    <div id="reviewsCarousel" class="carousel slide mt-4" data-bs-ride="carousel" data-bs-interval="4000">
+      <div class="carousel-inner">
+        <!-- Desktop: 3 reviews por slide -->
+        <div *ngFor="let chunk of [0, 3]; let i = index" class="carousel-item" [class.active]="i === 0">
+          <div class="row g-4 justify-content-center">
+            <div *ngFor="let review of reviews | slice:chunk:chunk+3" class="col-lg-4 col-md-6">
+              <div class="review-card card-shoe p-4">
+                <div class="review-header">
+                  <div class="review-avatar">{{ review.avatar }}</div>
+                  <div>
+                    <h6 class="review-name">{{ review.name }}</h6>
+                    <div class="review-stars">
+                      <i *ngFor="let s of getStars(review.rating)" class="bi bi-star-fill"></i>
+                    </div>
+                  </div>
+                </div>
+                <p class="review-text">"{{ review.text }}"</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-nav text-center mt-3">
+        <button class="btn btn-sm" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="prev">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <button class="btn btn-sm" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="next">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Banner Promocional -->
+<section class="promo-banner" id="promo-section">
+  <div class="container">
+    <div class="promo-content">
+      <div class="promo-text">
+        <h3>¡Obtén un 5% de descuento!</h3>
+        <p>Usa el siguiente código en tu próxima compra</p>
+      </div>
+      <div class="promo-code-wrapper">
+        <div class="promo-code">
+          <span class="code-text">SNEAK5</span>
+          <button class="btn btn-shoe-primary btn-sm" (click)="copyPromoCode()">
+            <i class="bi" [ngClass]="promoCopied ? 'bi-check-lg' : 'bi-clipboard'"></i>
+            {{ promoCopied ? '¡Copiado!' : 'Copiar' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

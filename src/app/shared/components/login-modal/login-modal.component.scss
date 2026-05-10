@@ -1,0 +1,95 @@
+.modal-title-wrapper {
+  .modal-title {
+    font-family: var(--font-title);
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+  .modal-subtitle {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+}
+
+.form-label {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--text);
+}
+
+.input-icon-wrapper {
+  position: relative;
+
+  .input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 1rem;
+    pointer-events: none;
+  }
+
+  .with-icon {
+    padding-left: 2.5rem;
+  }
+
+  .toggle-password {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px 8px;
+    font-size: 1rem;
+
+    &:hover { color: var(--primary); }
+  }
+}
+
+.alert-danger {
+  background: rgba(217, 75, 75, 0.1);
+  color: var(--error);
+  border-color: rgba(217, 75, 75, 0.2);
+  font-size: 0.875rem;
+}
+
+.modal-links {
+  text-align: center;
+
+  a {
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+
+  .divider {
+    position: relative;
+    margin: 1.25rem 0;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 40%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    &::before { left: 0; }
+    &::after { right: 0; }
+
+    span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 0 0.75rem;
+      background: var(--card-bg);
+      position: relative;
+      z-index: 1;
+    }
+  }
+}

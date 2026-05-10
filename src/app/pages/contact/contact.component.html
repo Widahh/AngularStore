@@ -1,0 +1,36 @@
+<div class="container section-spacing">
+  <app-breadcrumb></app-breadcrumb>
+  <div class="row g-5">
+    <div class="col-lg-6">
+      <h1 class="section-title">Contacto</h1>
+      <p class="text-muted mb-4">¿Tienes alguna pregunta? Escríbenos y te responderemos lo antes posible.</p>
+      <div class="alert alert-success" *ngIf="successMsg"><i class="bi bi-check-circle me-1"></i>{{ successMsg }}</div>
+      <div class="alert alert-danger" *ngIf="errorMsg">{{ errorMsg }}</div>
+      <form [formGroup]="form" (ngSubmit)="submit()" *ngIf="!successMsg">
+        <div class="mb-3"><label class="form-label">Nombre *</label><input type="text" class="form-control" formControlName="name" [class.is-invalid]="isInvalid('name')" /></div>
+        <div class="mb-3"><label class="form-label">Email *</label><input type="email" class="form-control" formControlName="email" [class.is-invalid]="isInvalid('email')" /></div>
+        <div class="mb-3"><label class="form-label">Asunto *</label><input type="text" class="form-control" formControlName="subject" [class.is-invalid]="isInvalid('subject')" /></div>
+        <div class="mb-3"><label class="form-label">Mensaje *</label><textarea class="form-control" formControlName="message" rows="5" [class.is-invalid]="isInvalid('message')"></textarea></div>
+        <button class="btn btn-shoe-primary" type="submit" [disabled]="loading">
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+          <i class="bi bi-send me-1" *ngIf="!loading"></i>Enviar mensaje
+        </button>
+      </form>
+    </div>
+    <div class="col-lg-6">
+      <div class="card-shoe p-4">
+        <h4><i class="bi bi-geo-alt me-2 text-primary-shoe"></i>Encuéntranos</h4>
+        <p class="text-muted">Calle Gran Vía 42, 28013 Madrid, España</p>
+        <hr />
+        <h4><i class="bi bi-clock me-2 text-primary-shoe"></i>Horario</h4>
+        <p class="text-muted">Lunes a Viernes: 9:00 - 18:00<br/>Sábados: 10:00 - 14:00</p>
+        <hr />
+        <h4><i class="bi bi-telephone me-2 text-primary-shoe"></i>Teléfono</h4>
+        <p class="text-muted">+34 91 123 45 67 789</p>
+        <hr />
+        <h4><i class="bi bi-envelope me-2 text-primary-shoe"></i>Email</h4>
+        <p class="text-muted">info&#64;shoevault.com</p>
+      </div>
+    </div>
+  </div>
+</div>

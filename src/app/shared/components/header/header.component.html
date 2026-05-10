@@ -1,0 +1,129 @@
+<!-- ============================================================
+     Header — Navbar principal + barra secundaria (catálogo)
+     ============================================================ -->
+
+<!-- Navbar principal -->
+<nav class="navbar navbar-expand-lg sticky-top" id="main-navbar" aria-label="Navegación principal">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand" routerLink="/" id="brand-logo">
+      <i class="bi bi-shoe-icon"></i>
+      <span class="brand-text">Shoe<span class="brand-accent">Vault</span></span>
+    </a>
+
+    <!-- Botones mobile: carrito + toggler -->
+    <div class="d-flex align-items-center gap-2 d-lg-none">
+      <!-- Cart mobile -->
+      <a routerLink="/cart" class="nav-icon-btn position-relative" aria-label="Carrito">
+        <i class="bi bi-bag"></i>
+        <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+      </a>
+      <!-- Dark mode mobile -->
+      <button class="nav-icon-btn" (click)="toggleDarkMode()" [attr.aria-label]="isDarkMode ? 'Activar modo claro' : 'Activar modo oscuro'">
+        <i class="bi" [ngClass]="isDarkMode ? 'bi-sun-fill' : 'bi-moon-fill'"></i>
+      </button>
+      <!-- Hamburger -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarOffcanvas" aria-controls="navbarOffcanvas" aria-label="Abrir menú">
+        <i class="bi bi-list"></i>
+      </button>
+    </div>
+
+    <!-- Offcanvas para mobile / collapse para desktop -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="navbarOffcanvas" aria-labelledby="offcanvasLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasLabel">
+          <span class="brand-text">Shoe<span class="brand-accent">Vault</span></span>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar menú"></button>
+      </div>
+
+      <div class="offcanvas-body">
+        <!-- Links principales -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" data-bs-dismiss="offcanvas">
+              <i class="bi bi-house me-1"></i>Inicio
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/catalog" routerLinkActive="active" data-bs-dismiss="offcanvas">
+              <i class="bi bi-grid me-1"></i>Catálogo
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/services" routerLinkActive="active" data-bs-dismiss="offcanvas">
+              <i class="bi bi-star me-1"></i>Servicios
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/contact" routerLinkActive="active" data-bs-dismiss="offcanvas">
+              <i class="bi bi-envelope me-1"></i>Contacto
+            </a>
+          </li>
+          <li class="nav-item d-lg-none">
+            <a class="nav-link" routerLink="/about-us" routerLinkActive="active" data-bs-dismiss="offcanvas">
+              <i class="bi bi-info-circle me-1"></i>Sobre Nosotros
+            </a>
+          </li>
+        </ul>
+
+        <!-- Acciones desktop -->
+        <div class="navbar-actions d-none d-lg-flex align-items-center gap-3">
+          <!-- Dark mode -->
+          <button class="nav-icon-btn" (click)="toggleDarkMode()" [attr.aria-label]="isDarkMode ? 'Activar modo claro' : 'Activar modo oscuro'" id="dark-mode-toggle">
+            <i class="bi" [ngClass]="isDarkMode ? 'bi-sun-fill' : 'bi-moon-fill'"></i>
+          </button>
+
+          <!-- Carrito -->
+          <a routerLink="/cart" class="nav-icon-btn position-relative" aria-label="Ver carrito" id="cart-icon">
+            <i class="bi bi-bag"></i>
+            <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+          </a>
+
+          <!-- Login / User -->
+          <button class="btn-shoe-primary btn-sm" (click)="openLogin()" id="auth-btn">
+            <i class="bi" [ngClass]="isLoggedIn ? 'bi-person-check-fill' : 'bi-person'"></i>
+            <span>{{ isLoggedIn ? userName : 'Acceder' }}</span>
+          </button>
+        </div>
+
+        <!-- Acciones mobile (dentro offcanvas) -->
+        <div class="d-lg-none mt-4 pt-3 border-top">
+          <button class="btn btn-shoe-primary w-100 mb-2" (click)="openLogin()" data-bs-dismiss="offcanvas">
+            <i class="bi" [ngClass]="isLoggedIn ? 'bi-person-check-fill' : 'bi-person'"></i>
+            <span class="ms-2">{{ isLoggedIn ? userName : 'Acceder' }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Barra secundaria — Solo visible en catálogo -->
+<div class="secondary-bar" *ngIf="showSecondaryBar" id="secondary-bar">
+  <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <!-- Familias -->
+    <div class="familia-buttons d-flex flex-wrap gap-2">
+      <button class="familia-btn" [class.active]="activeFamilia === ''" (click)="filterByFamilia('')">
+        Todos
+      </button>
+      <button class="familia-btn" [class.active]="activeFamilia === 'hombre'" (click)="filterByFamilia('hombre')">
+        <i class="bi bi-person-standing me-1"></i>Hombre
+      </button>
+      <button class="familia-btn" [class.active]="activeFamilia === 'mujer'" (click)="filterByFamilia('mujer')">
+        <i class="bi bi-person-standing-dress me-1"></i>Mujer
+      </button>
+      <button class="familia-btn" [class.active]="activeFamilia === 'infantil'" (click)="filterByFamilia('infantil')">
+        <i class="bi bi-emoji-smile me-1"></i>Infantil
+      </button>
+      <button class="familia-btn" [class.active]="activeFamilia === 'deportivo'" (click)="filterByFamilia('deportivo')">
+        <i class="bi bi-lightning me-1"></i>Deportivo
+      </button>
+    </div>
+
+    <!-- Buscador global -->
+    <div class="search-wrapper">
+      <app-global-search></app-global-search>
+    </div>
+  </div>
+</div>

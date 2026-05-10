@@ -1,0 +1,35 @@
+.catalog-header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;
+}
+.filters-panel {
+  position: sticky; top: 100px;
+}
+.filters-header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;
+  h5 { margin: 0; font-family: var(--font-ui); font-weight: 600; color: var(--text); font-size: 1.05rem; }
+}
+.btn-clear {
+  background: none; border: none; color: var(--primary); font-size: 0.85rem; cursor: pointer; font-weight: 500;
+  &:hover { text-decoration: underline; }
+}
+.filter-group {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+  &:last-of-type { border-bottom: none; }
+}
+.filter-label {
+  font-weight: 600; font-size: 0.85rem; color: var(--text); margin-bottom: 0.5rem; display: block;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.form-check { margin-bottom: 0.35rem; }
+.form-check-input:checked { background-color: var(--primary); border-color: var(--primary); }
+.form-check-label { font-size: 0.9rem; color: var(--text-muted); }
+.form-switch .form-check-input:checked { background-color: var(--primary); }
+.results-info {
+  font-size: 0.9rem; color: var(--text-muted);
+}
+.text-primary-shoe { color: var(--primary) !important; }
+@media (max-width: 991px) {
+  .col-lg-3 { display: none; &.show-mobile { display: block; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1040; background: var(--bg); overflow-y: auto; padding: 1rem; } }
+}

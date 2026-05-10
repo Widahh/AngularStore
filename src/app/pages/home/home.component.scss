@@ -1,0 +1,151 @@
+/* Hero Section */
+.hero-section { margin-top: -1px; }
+.hero-slide {
+  min-height: 550px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(27,23,20,0.8) 0%, rgba(27,23,20,0.3) 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 550px;
+  animation: fadeInUp 0.8s ease-out;
+}
+.hero-title {
+  font-size: 3.5rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 2rem;
+}
+.btn-lg {
+  padding: 0.75rem 2rem;
+  font-size: 1.05rem;
+}
+
+/* Categorías */
+.category-card {
+  display: block;
+  text-align: center;
+  overflow: hidden;
+  .category-img-wrapper {
+    aspect-ratio: 1;
+    overflow: hidden;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+  }
+  &:hover img { transform: scale(1.1); }
+  .category-info {
+    padding: 1rem;
+    i { font-size: 1.5rem; color: var(--primary); margin-bottom: 0.25rem; display: block; }
+    h5 {
+      font-family: var(--font-ui);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0;
+    }
+  }
+}
+
+/* Bg alt */
+.bg-alt { background: var(--bg-alt); }
+
+/* Reviews */
+.review-card {
+  height: 100%;
+  .review-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .review-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .review-name {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: var(--text);
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .review-stars i { color: #f5a623; font-size: 0.8rem; }
+  .review-text {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+.carousel-nav .btn {
+  color: var(--primary);
+  font-size: 1.2rem;
+  &:hover { color: var(--primary-hover); }
+}
+
+/* Promo Banner */
+.promo-banner {
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--dark) 100%);
+  padding: 3rem 0;
+  .promo-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .promo-text {
+    h3 { color: #fff; font-size: 1.75rem; margin-bottom: 0.25rem; }
+    p { color: rgba(255,255,255,0.7); margin: 0; }
+  }
+  .promo-code {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255,255,255,0.1);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-sm);
+    border: 2px dashed rgba(255,255,255,0.3);
+  }
+  .code-text {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--primary);
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-slide { min-height: 400px; }
+  .hero-title { font-size: 2.25rem; }
+  .hero-subtitle { font-size: 1rem; }
+  .promo-banner .promo-content { justify-content: center; text-align: center; }
+  .promo-banner .promo-code { flex-direction: column; }
+}

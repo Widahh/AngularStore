@@ -1,0 +1,67 @@
+<!-- Chatbot Widget -->
+<div class="chatbot-wrapper" id="chatbot-widget">
+  <!-- FAB Button -->
+  <button class="chatbot-fab" (click)="toggleChat()" [class.open]="isOpen" [attr.aria-label]="isOpen ? 'Cerrar chat' : 'Abrir chat'" aria-haspopup="dialog">
+    <i class="bi" [ngClass]="isOpen ? 'bi-x-lg' : 'bi-chat-dots-fill'"></i>
+  </button>
+
+  <!-- Chat Panel -->
+  <div class="chatbot-panel" *ngIf="isOpen" [style.width.px]="panelWidth" [style.height.px]="panelHeight" role="dialog" aria-label="Chat de ayuda ShoeVault">
+    <!-- Resize handle (esquina superior izquierda) -->
+    <div class="resize-handle" (mousedown)="onResizeStart($event)" title="Arrastrar para redimensionar">
+      <i class="bi bi-arrows-angle-contract"></i>
+    </div>
+
+    <!-- Header -->
+    <div class="chatbot-header">
+      <div class="chatbot-header-info">
+        <div class="chatbot-avatar">
+          <i class="bi bi-robot"></i>
+        </div>
+        <div>
+          <h6>ShoeVault Bot</h6>
+          <span class="chatbot-status">
+            <span class="status-dot"></span> Online
+          </span>
+        </div>
+      </div>
+      <button class="chatbot-close" (click)="toggleChat()" aria-label="Cerrar chat">
+        <i class="bi bi-dash-lg"></i>
+      </button>
+    </div>
+
+    <!-- Messages -->
+    <div class="chatbot-messages" #messagesContainer>
+      <div *ngFor="let msg of messages" class="message" [class.user]="msg.sender === 'user'" [class.bot]="msg.sender === 'bot'">
+        <div class="message-bubble">
+          {{ msg.text }}
+        </div>
+        <span class="message-time">{{ msg.timestamp | date:'HH:mm' }}</span>
+      </div>
+
+      <!-- Typing indicator -->
+      <div class="message bot" *ngIf="isTyping">
+        <div class="message-bubble typing">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="chatbot-input">
+      <input
+        #messageInput
+        type="text"
+        [(ngModel)]="userMessage"
+        (keydown)="onKeyDown($event)"
+        placeholder="Escribe un mensaje..."
+        aria-label="Mensaje para el chatbot"
+      />
+      <button (click)="sendMessage()" [disabled]="!userMessage.trim()" aria-label="Enviar mensaje">
+        <i class="bi bi-send-fill"></i>
+      </button>
+    </div>
+  </div>
+</div>
